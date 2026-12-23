@@ -39,3 +39,10 @@ Thumbs.db
 Desktop.ini
 .vscode/
 .idea/
+
+# MarineSense datasets (keep local, do not push)
+data/raw/
+data/processed/
+data/rejected/
+data/model_ready/
+
