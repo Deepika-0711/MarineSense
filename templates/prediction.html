@@ -1,0 +1,405 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DOXY Prediction | MarineSense</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="dashboard-page">
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <div class="sidebar-logo">≋</div>
+            <h2>MarineSense</h2>
+            <p>Monitor · Analyse · Protect</p>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="{{ url_for('dashboard') }}" class="nav-item">
+                <span class="nav-icon">⌂</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="{{ url_for('analysis_page') }}" class="nav-item">
+                <span class="nav-icon">▥</span>
+                <span>Water Quality<br>Analysis</span>
+            </a>
+
+            <a href="{{ url_for('prediction_page') }}" class="nav-item active">
+                <span class="nav-icon">♧</span>
+                <span>DOXY Prediction</span>
+            </a>
+
+            <a href="{{ url_for('dashboard') }}#model-performance" class="nav-item">
+                <span class="nav-icon">▤</span>
+                <span>Model Performance</span>
+            </a>
+
+            <a href="{{ url_for('dashboard') }}#environmental-insights" class="nav-item">
+                <span class="nav-icon">♧</span>
+                <span>Environmental Impact</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="earth-symbol">🌍</div>
+            <h3>Healthy Oceans,<br>A Healthier Planet</h3>
+            <div class="sidebar-wave">〰 〰 〰</div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <div class="main-area">
+
+        <!-- HEADER -->
+        <header class="top-header">
+
+            <div class="header-brand">
+                <span class="header-wave">≋</span>
+                <span>Marine Water Quality Analysis System</span>
+            </div>
+
+            <div class="header-tagline">
+                <span class="leaf-icon">♧</span>
+                For a Sustainable Blue Planet
+            </div>
+
+        </header>
+
+
+        <main class="dashboard-content">
+
+            <!-- PAGE INTRODUCTION -->
+            <section class="analysis-hero">
+
+                <span class="hero-eyebrow">MACHINE LEARNING MODULE</span>
+
+                <h1>Dissolved Oxygen Prediction</h1>
+
+                <p>
+                    Estimate dissolved oxygen levels using marine water
+                    parameters and a trained machine learning regression model.
+                </p>
+
+            </section>
+
+
+            <!-- PREDICTION FORM -->
+            <section class="analysis-panel">
+
+                <div class="analysis-panel-heading">
+
+                    <div class="panel-heading-icon">♧</div>
+
+                    <div>
+                        <h2>DOXY Prediction Inputs</h2>
+
+                        <p>
+                            Enter four marine parameters to estimate
+                            dissolved oxygen.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                {% if error %}
+                <div class="error-message">
+                    {{ error }}
+                </div>
+                {% endif %}
+
+
+                <form method="POST"
+                      action="{{ url_for('predict') }}"
+                      class="analysis-form">
+
+                    <div class="form-grid">
+
+                        <!-- SST -->
+                        <div class="form-field">
+
+                            <label for="SST">
+                                Sea Surface Temperature
+                                <span>SST · °C</span>
+                            </label>
+
+                            <input
+                                type="number"
+                                step="any"
+                                id="SST"
+                                name="SST"
+                                placeholder="Enter temperature"
+                                value="{{ values.get('SST', '') }}"
+                                required>
+
+                        </div>
+
+
+                        <!-- SSS -->
+                        <div class="form-field">
+
+                            <label for="SSS">
+                                Sea Surface Salinity
+                                <span>SSS · PSU</span>
+                            </label>
+
+                            <input
+                                type="number"
+                                step="any"
+                                id="SSS"
+                                name="SSS"
+                                placeholder="Enter salinity"
+                                value="{{ values.get('SSS', '') }}"
+                                required>
+
+                        </div>
+
+
+                        <!-- PH -->
+                        <div class="form-field">
+
+                            <label for="pH_sw">
+                                Seawater pH
+                                <span>pH_sw · pH</span>
+                            </label>
+
+                            <input
+                                type="number"
+                                step="any"
+                                id="pH_sw"
+                                name="pH_sw"
+                                placeholder="Enter seawater pH"
+                                value="{{ values.get('pH_sw', '') }}"
+                                required>
+
+                        </div>
+
+
+                        <!-- NTU -->
+                        <div class="form-field">
+
+                            <label for="NTU">
+                                Turbidity
+                                <span>NTU</span>
+                            </label>
+
+                            <input
+                                type="number"
+                                step="any"
+                                id="NTU"
+                                name="NTU"
+                                placeholder="Enter turbidity"
+                                value="{{ values.get('NTU', '') }}"
+                                required>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-actions">
+
+                        <button type="submit" class="primary-button">
+                            Predict Dissolved Oxygen →
+                        </button>
+
+                        <span class="form-hint">
+                            Four input parameters are required.
+                        </span>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- PREDICTION RESULT -->
+            {% if prediction is not none %}
+
+            <section class="analysis-panel prediction-output-panel">
+
+                <div class="analysis-panel-heading">
+
+                    <div class="panel-heading-icon">↗</div>
+
+                    <div>
+                        <h2>Prediction Result</h2>
+
+                        <p>
+                            Estimated dissolved oxygen from the trained
+                            regression model.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="prediction-result-box">
+
+                    <div class="prediction-result-icon">
+                        DOXY
+                    </div>
+
+                    <div class="prediction-result-details">
+
+                        <span>Predicted Dissolved Oxygen</span>
+
+                        <h2>
+                            {{ prediction }} <small>mg/L</small>
+                        </h2>
+
+                        <p>
+                            This is the model's estimated dissolved oxygen
+                            value based on the four submitted parameters.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="prediction-input-summary">
+
+                    <h3>Submitted Input Parameters</h3>
+
+                    <div class="prediction-summary-grid">
+
+                        <div>
+                            <span>SST</span>
+                            <strong>{{ values.get('SST', '') }} °C</strong>
+                        </div>
+
+                        <div>
+                            <span>SSS</span>
+                            <strong>{{ values.get('SSS', '') }} PSU</strong>
+                        </div>
+
+                        <div>
+                            <span>pH_sw</span>
+                            <strong>{{ values.get('pH_sw', '') }}</strong>
+                        </div>
+
+                        <div>
+                            <span>NTU</span>
+                            <strong>{{ values.get('NTU', '') }} NTU</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="environment-disclaimer">
+
+                    <strong>Model limitation:</strong>
+
+                    This is an experimental model estimate based on a
+                    limited training dataset. It should not be treated
+                    as a verified measurement or environmental safety
+                    assessment.
+
+                </div>
+
+            </section>
+
+            {% endif %}
+
+
+            <!-- INFORMATION SECTION -->
+            <section class="prediction-info-section">
+
+                <div class="environment-section-heading">
+
+                    <span class="section-eyebrow">
+                        PREDICTION FRAMEWORK
+                    </span>
+
+                    <h2>How DOXY Prediction Works</h2>
+
+                    <p>
+                        Four input parameters are passed to the trained
+                        regression model to estimate dissolved oxygen.
+                    </p>
+
+                </div>
+
+
+                <div class="prediction-flow">
+
+                    <div class="flow-card">
+                        <span>01</span>
+                        <h3>Input Parameters</h3>
+                        <p>
+                            SST, SSS, seawater pH and turbidity.
+                        </p>
+                    </div>
+
+                    <div class="flow-arrow">→</div>
+
+                    <div class="flow-card">
+                        <span>02</span>
+                        <h3>ML Regression Model</h3>
+                        <p>
+                            Processes the submitted feature values.
+                        </p>
+                    </div>
+
+                    <div class="flow-arrow">→</div>
+
+                    <div class="flow-card">
+                        <span>03</span>
+                        <h3>DOXY Prediction</h3>
+                        <p>
+                            Produces an estimated dissolved oxygen value.
+                        </p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer class="dashboard-footer">
+
+                <div class="footer-wave">〰</div>
+
+                <div>
+                    <strong>Marine Water Quality Analysis System</strong>
+
+                    <p>
+                        Machine Learning · DOXY Prediction ·
+                        Environmental Analysis
+                    </p>
+                </div>
+
+                <span class="footer-tagline">
+                    For a Sustainable Blue Planet
+                </span>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</div>
+
+</body>
+</html>

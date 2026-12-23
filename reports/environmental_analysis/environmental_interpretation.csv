@@ -1,0 +1,6 @@
+Parameter,Parameter_Name,Entered_Value,Observed_Minimum,Observed_Maximum,Status,Possible_Environmental_Significance
+SST,Sea Surface Temperature,22.5,24.986,25.765,Below Observed Sample Range,Lower than the observed sample range. Temperature changes may influence marine organisms and local ocean conditions.
+SSS,Sea Surface Salinity,28.5,34.644,34.897,Below Observed Sample Range,Lower than the observed sample range. Freshwater input or rainfall may influence local salinity.
+pH_sw,Seawater pH,8.0,8.01,8.091,Below Observed Sample Range,Lower than the observed sample range. A decrease in seawater pH may affect organisms that build calcium carbonate shells or skeletons.
+DOXY,Dissolved Oxygen,5.01,5.318,6.185,Below Observed Sample Range,Lower than the observed sample range. Persistently low dissolved oxygen can stress marine organisms.
+NTU,Turbidity,-3.0,0.449,0.94,Below Observed Sample Range,Lower than the observed sample range. This indicates lower turbidity relative to the available sample records.

@@ -1,0 +1,14 @@
+MACHINE LEARNING DATASET REPORT
+===============================
+
+Total records: 30
+Training records: 24
+Testing records: 6
+
+Input features: ['SST', 'SSS', 'pH_sw', 'NTU']
+Prediction target: DOXY
+
+Training and testing split: 80:20
+Split method: Chronological
+
+NOTE: Dataset is synthetic and intended for implementation testing only.

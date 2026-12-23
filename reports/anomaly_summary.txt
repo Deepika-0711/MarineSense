@@ -1,0 +1,20 @@
+MARINE WATER QUALITY ANOMALY REPORT
+===================================
+
+Total records: 30
+Normal records: 17
+Potential anomalies: 13
+
+Features analysed:
+- SST
+- SSS
+- pH_sw
+- DOXY
+- NTU
+
+Algorithm: Isolation Forest
+Scaling: StandardScaler
+Contamination: auto
+
+Note: Results are experimental and based on synthetic testing data.
+Potential anomalies require further scientific verification.

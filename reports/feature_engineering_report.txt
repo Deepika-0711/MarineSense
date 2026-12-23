@@ -1,0 +1,42 @@
+FEATURE ENGINEERING REPORT
+==========================
+
+Dataset shape: (30, 6)
+Feature matrix shape: (30, 5)
+
+Features:
+- SST
+- SSS
+- pH_sw
+- DOXY
+- NTU
+
+Outlier Inspection:
+
+SST
+Lower Bound: 24.8315
+Upper Bound: 26.1655
+Possible Outliers: 0
+
+SSS
+Lower Bound: 34.51387500000001
+Upper Bound: 35.05487499999998
+Possible Outliers: 0
+
+pH_sw
+Lower Bound: 7.9676249999999955
+Upper Bound: 8.128625000000003
+Possible Outliers: 0
+
+DOXY
+Lower Bound: 4.9982500000000005
+Upper Bound: 6.57025
+Possible Outliers: 0
+
+NTU
+Lower Bound: 0.39325000000000004
+Upper Bound: 1.08325
+Possible Outliers: 0
+
+Note: Outliers were inspected but not removed.
+No target variable has been created.
